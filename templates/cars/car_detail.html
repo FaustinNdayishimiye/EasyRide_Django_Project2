@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/car_detail.css' %}">
+
+<div class="car-detail-wrapper">
+
+    <div class="car-detail-card">
+
+         
+        <div class="car-detail-image">
+            {% if car.image %}
+                <img src="{{ car.image.url }}" alt="{{ car.name }}">
+            {% else %}
+                <img src="{% static 'images/default-car.jpg' %}" alt="No image">
+            {% endif %}
+        </div>
+
+         
+        <div class="car-detail-info">
+            <h1 class="car-detail-name">{{ car.name }}</h1>
+
+            <p class="car-detail-price">
+                RWF {{ car.daily_price }}k <span>/ day</span>
+            </p>
+
+            <p class="car-detail-description">
+                {{ car.description }}
+            </p>
+
+            {% if car.is_available %}
+                <span class="car-detail-badge available">Available</span>
+                <button class="car-detail-btn-primary">
+                    Book this car
+                </button>
+            {% else %}
+                <span class="car-detail-badge unavailable">Not available</span>
+                <button class="car-detail-btn-disabled" disabled>
+                    Already booked
+                </button>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
