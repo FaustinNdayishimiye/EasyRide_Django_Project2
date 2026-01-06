@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from .forms import BookingForm
@@ -14,3 +15,8 @@ def create_booking(request):
     else:
         form = BookingForm()
     return render(request, 'bookings/booking_form.html', {'form': form})
+=======
+from django.shortcuts import render
+
+# Create your views here.
+>>>>>>> gh-collab

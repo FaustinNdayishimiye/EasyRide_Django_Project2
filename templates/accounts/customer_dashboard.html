@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/dash.css' %}">
+<div class="customer-dashboard">
+<div class="dashboard-layout">
+
+    
+    <aside class="dashboard-sidebar">
+        <h2 class="sidebar-logo">EasyRide</h2>
+
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#">My Bookings</a></li>
+            <li><a href="#">Booking History</a></li>
+            <li><a href="#">Profile</a></li>
+            <li class="logout">
+                <a href="{% url 'accounts:logout' %}">Logout</a>
+            </li>
+        </ul>
+    </aside>
+
+    
+    <main class="dashboard-main">
+
+        <h1 class="dashboard-title">
+            Welcome, {{ request.user.first_name|default:request.user.username }}
+        </h1>
+
+        <p class="subtitle">Available cars for rent</p>
+
+        <div class="cars-grid">
+            {% for car in cars %}
+            <div class="car-card">
+
+                {% if car.image %}
+                    <img src="{{ car.image.url }}" alt="{{ car.name }}" class="car-image">
+                {% else %}
+                    <img src="{% static 'images/default-car.jpg' %}" alt="No image" class="car-image">
+                {% endif %}
+
+                <div class="car-info">
+                    <h3 class="car-name">{{ car.name }}</h3>
+
+                    <p class="price">
+                        RWF {{ car.daily_price }}k <span>/ day</span>
+                    </p>
+
+                    <p class="desc">
+                        {{ car.description|truncatewords:12 }}
+                    </p>
+
+                    <a href="{% url 'cars:car_detail' car.id %}" class="btn-primary">
+                        View details
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <p>No cars available at the moment.</p>
+            {% endfor %}
+        </div>
+
+    </main>
+</div>
+</div>
+{% endblock %}
