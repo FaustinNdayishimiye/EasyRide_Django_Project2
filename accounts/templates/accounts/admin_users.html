@@ -1,0 +1,76 @@
+{% extends 'accounts/base_admin.html' %}
+
+{% block header_title %}User Account Management{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow">
+    <div class="p-6 border-b flex justify-between items-center">
+        <h3 class="text-lg font-semibold text-gray-800">User Account Management</h3>
+        <a href="{% url 'accounts:admin_user_add' %}"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-700 transition-colors font-medium text-sm">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+            Add User
+        </a>
+    </div>
+    <div class="p-6">
+        <div class="flex gap-4 mb-6">
+            <div class="flex-1 relative">
+                <i data-lucide="search" class="absolute left-3 top-3 text-gray-400 w-5 h-5"></i>
+                <form method="get" class="w-full">
+                    <input type="text" name="q" value="{{ search_query|default:'' }}" placeholder="Search users..."
+                        class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </form>
+            </div>
+            <button
+                class="px-4 py-2 border border-gray-200 rounded-lg flex items-center gap-2 hover:bg-gray-50 bg-white text-gray-600 font-medium text-sm">
+                <i data-lucide="filter" class="w-5 h-5"></i>
+                Filter
+            </button>
+        </div>
+        <p class="text-gray-600 mb-4 text-sm">Manage user accounts, view customer information, and control access
+            permissions.</p>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-gray-50 text-xs uppercase text-gray-500 font-medium">
+                    <tr>
+                        <th class="px-6 py-3">Email</th>
+                        <th class="px-6 py-3">Full Name</th>
+                        <th class="px-6 py-3">Phone</th>
+                        <th class="px-6 py-3">Role</th>
+                        <th class="px-6 py-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for user in users %}
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 text-gray-800">{{ user.email }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ user.full_name|default:"-" }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ user.phone|default:"-" }}</td>
+                        <td class="px-6 py-4">
+                            {% if user.is_staff or user.role == 'ADMIN' %}
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-600">Admin</span>
+                            {% else %}
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-600">Customer</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 flex gap-4">
+                            <a href="{% url 'accounts:admin_user_edit' user.pk %}"
+                                class="text-blue-600 hover:text-blue-800 text-sm font-medium">Edit</a>
+                            <a href="{% url 'accounts:admin_user_delete' user.pk %}"
+                                class="text-red-600 hover:text-red-800 text-sm font-medium">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-8 text-center text-gray-500">No users found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

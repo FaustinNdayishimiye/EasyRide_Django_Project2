@@ -1,0 +1,21 @@
+/* Ported from index.css */
+body,
+html {
+    transition: width 0.5s ease, height 0.3s ease, margin 0.3s ease, padding 0.3s ease;
+    scroll-behavior: smooth;
+    font-family: 'Roboto', sans-serif;
+}
+
+.scroll-lock {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Custom button overrides if needed */
+.btn-primary {
+    @apply text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2 focus:outline-none;
+}

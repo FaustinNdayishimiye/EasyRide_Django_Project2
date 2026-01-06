@@ -1,0 +1,54 @@
+{% extends 'accounts/base_admin.html' %}
+
+{% block header_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
+    <!-- Header -->
+    <div class="p-6 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+        <h3 class="text-xl font-bold text-gray-800">{{ title }}</h3>
+        <a href="{% url 'accounts:admin_cars' %}" class="text-gray-500 hover:text-gray-700 transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </a>
+    </div>
+
+    <!-- Form Content -->
+    <div class="p-8">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {% for field in form %}
+                <div class="{% if field.name == 'image' %}md:col-span-2{% endif %}">
+                    <label for="{{ field.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                        {{ field.label }}
+                    </label>
+                    <div class="relative">
+                        {{ field }}
+                    </div>
+                    {% if field.help_text %}
+                    <p class="text-gray-400 text-xs mt-1">{{ field.help_text }}</p>
+                    {% endif %}
+                    {% if field.errors %}
+                    <p class="text-red-500 text-sm mt-1 flex items-center gap-1">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i> {{ field.errors.0 }}
+                    </p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-8 pt-6 border-t border-gray-100 flex items-center justify-end gap-4">
+                <a href="{% url 'accounts:admin_cars' %}"
+                    class="px-6 py-2.5 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition-colors focus:ring-4 focus:ring-gray-100">
+                    Cancel
+                </a>
+                <button type="submit"
+                    class="px-8 py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors shadow-sm hover:shadow-md focus:ring-4 focus:ring-blue-100">
+                    Save Details
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

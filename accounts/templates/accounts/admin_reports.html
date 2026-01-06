@@ -1,0 +1,53 @@
+{% extends 'accounts/base_admin.html' %}
+
+{% block header_title %}Reporting{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow">
+    <div class="p-6 border-b">
+        <h3 class="text-lg font-semibold text-gray-800">Reporting Dashboard</h3>
+    </div>
+    <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Rental Activity Report -->
+            <div
+                class="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:border-blue-300 group">
+                <i data-lucide="bar-chart-3"
+                    class="w-8 h-8 text-blue-600 mb-4 group-hover:scale-110 transition-transform"></i>
+                <h4 class="font-semibold text-lg text-gray-800 mb-2">Rental Activity Report</h4>
+                <p class="text-sm text-gray-600">View comprehensive rental activity statistics, trends, and analyzing
+                    peak periods.</p>
+            </div>
+
+            <!-- Car Usage Report -->
+            <div
+                class="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:border-green-300 group">
+                <i data-lucide="car" class="w-8 h-8 text-green-600 mb-4 group-hover:scale-110 transition-transform"></i>
+                <h4 class="font-semibold text-lg text-gray-800 mb-2">Car Usage Report</h4>
+                <p class="text-sm text-gray-600">Track individual car usage patterns, mileage, and schedule maintenance
+                    effectively.</p>
+            </div>
+
+            <!-- Revenue Report -->
+            <div
+                class="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:border-purple-300 group">
+                <i data-lucide="file-text"
+                    class="w-8 h-8 text-purple-600 mb-4 group-hover:scale-110 transition-transform"></i>
+                <h4 class="font-semibold text-lg text-gray-800 mb-2">Revenue Report</h4>
+                <p class="text-sm text-gray-600">Analyze revenue streams, financial performance, and profit margins over
+                    time.</p>
+            </div>
+
+            <!-- Customer Report -->
+            <div
+                class="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:border-orange-300 group">
+                <i data-lucide="users"
+                    class="w-8 h-8 text-orange-600 mb-4 group-hover:scale-110 transition-transform"></i>
+                <h4 class="font-semibold text-lg text-gray-800 mb-2">Customer Report</h4>
+                <p class="text-sm text-gray-600">Review customer behavior, booking history, and identify loyal customer
+                    segments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'accounts/base_admin.html' %}
+
+{% block header_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Total Cars -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm">Total Cars</p>
+                    <p class="text-3xl font-bold text-gray-800">{{ total_cars }}</p>
+                </div>
+                <i data-lucide="car" class="text-blue-500 w-10 h-10"></i>
+            </div>
+        </div>
+
+        <!-- Total Bookings -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm">Total Bookings</p>
+                    <p class="text-3xl font-bold text-gray-800">{{ total_bookings }}</p>
+                </div>
+                <i data-lucide="calendar" class="text-green-500 w-10 h-10"></i>
+            </div>
+        </div>
+
+        <!-- Pending Approvals -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm">Pending Approvals</p>
+                    <p class="text-3xl font-bold text-gray-800">{{ pending_approvals }}</p>
+                </div>
+                <i data-lucide="check-circle" class="text-orange-500 w-10 h-10"></i>
+            </div>
+        </div>
+
+        <!-- Active Rentals -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm">Active Rentals</p>
+                    <p class="text-3xl font-bold text-gray-800">{{ active_rentals }}</p>
+                </div>
+                <i data-lucide="file-text" class="text-purple-500 w-10 h-10"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Bookings Table -->
+    <div class="bg-white rounded-lg shadow">
+        <div class="p-6 border-b">
+            <h3 class="text-lg font-semibold text-gray-800">Recent Bookings</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Customer</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Car</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Date</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for booking in recent_bookings %}
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 text-sm text-gray-800">{{
+                            booking.customer.full_name|default:booking.customer.email }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">{{ booking.vehicle.make }} {{ booking.vehicle.model
+                            }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">{{ booking.start_date|date:"Y-m-d" }}</td>
+                        <td class="px-6 py-4">
+                            {% if booking.status == 'PENDING' %}
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-600">Pending</span>
+                            {% elif booking.status == 'CONFIRMED' %}
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-600">Approved</span>
+                            {% elif booking.status == 'COMPLETED' %}
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-600">Completed</span>
+                            {% else %}
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">{{
+                                booking.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-8 text-center text-gray-500">No recent bookings found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

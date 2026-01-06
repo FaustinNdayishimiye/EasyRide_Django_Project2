@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyRide - Premium Car Rental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1503376763036-066120622c74?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 start-0 glass-nav transition-all duration-300">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4 md:p-6">
+            <a href="{% url 'home' %}" class="flex items-center space-x-3 rtl:space-x-reverse group">
+                <div
+                    class="bg-blue-600 p-2 rounded-xl text-white transform group-hover:rotate-12 transition-transform duration-300">
+                    <i data-lucide="car-front" class="w-6 h-6"></i>
+                </div>
+                <span class="self-center text-2xl font-bold whitespace-nowrap text-white tracking-tight">EasyRide</span>
+            </a>
+            <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                {% if user.is_authenticated %}
+                <a href="{% url 'accounts:admin_dashboard' %}"
+                    class="text-white bg-blue-600 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/30 focus:ring-4 focus:outline-none focus:ring-blue-800 font-semibold rounded-xl text-sm px-6 py-3 text-center transition-all duration-300 transform hover:-translate-y-0.5">
+                    Go to Dashboard
+                </a>
+                {% else %}
+                <a href="{% url 'accounts:login' %}"
+                    class="hidden md:inline-block text-white/90 hover:text-white font-medium text-sm px-5 py-3 mr-2 transition-colors">Log
+                    In</a>
+                <a href="{% url 'accounts:register' %}"
+                    class="text-gray-900 bg-white hover:bg-gray-100 hover:shadow-lg focus:ring-4 focus:outline-none focus:ring-white/20 font-semibold rounded-xl text-sm px-6 py-3 text-center transition-all duration-300 transform hover:-translate-y-0.5">
+                    Sign Up
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center justify-center text-center px-4 relative">
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-80"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10 pt-20">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-blue-200 text-sm font-medium animate-fade-in-up"
+                style="animation-delay: 0.1s;">
+                 Premium Cars, Unbeatable Prices
+            </div>
+            <h1 class="mb-6 text-5xl font-extrabold tracking-tight leading-tight text-white md:text-7xl lg:text-8xl animate-fade-in-up"
+                style="animation-delay: 0.2s;">
+                Drive Your <span
+                    class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">Dream</span> Today
+            </h1>
+            <p class="mb-10 text-lg font-light text-gray-300 lg:text-2xl sm:px-16 lg:px-48 animate-fade-in-up leading-relaxed"
+                style="animation-delay: 0.3s;">
+                Experience the thrill of the open road with our premium fleet.
+                <br class="hidden md:block">Flexible rentals, zero hassle, purely digital.
+            </p>
+            <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0 sm:space-x-4 animate-fade-in-up"
+                style="animation-delay: 0.4s;">
+                {% if user.is_authenticated %}
+                <a href="{% url 'accounts:admin_dashboard' %}"
+                    class="inline-flex justify-center items-center py-4 px-10 text-base font-semibold text-center text-white rounded-2xl bg-blue-600 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-500/30 focus:ring-4 focus:ring-blue-800 transition-all duration-300 transform hover:-translate-y-1">
+                    Browse Fleet
+                    <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                </a>
+                {% else %}
+                <a href="{% url 'accounts:register' %}"
+                    class="inline-flex justify-center items-center py-4 px-10 text-base font-semibold text-center text-white rounded-2xl bg-blue-600 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-500/30 focus:ring-4 focus:ring-blue-800 transition-all duration-300 transform hover:-translate-y-1">
+                    Get Started
+                    <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                </a>
+                <a href="#features"
+                    class="inline-flex justify-center items-center py-4 px-10 text-base font-semibold text-center text-white rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 hover:border-white/30 focus:ring-4 focus:ring-gray-400 transition-all duration-300">
+                    Learn More
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-white relative -mt-20 z-20 max-w-6xl mx-auto px-4">
+        <div
+            class="grid grid-cols-2 md:grid-cols-4 gap-8 bg-white rounded-3xl shadow-xl shadow-gray-200/50 p-8 border border-gray-100">
+            <div class="text-center">
+                <div class="text-4xl font-bold text-gray-900 mb-1">50+</div>
+                <div class="text-sm text-gray-500 font-medium uppercase tracking-wider">Premium Cars</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-gray-900 mb-1">24/7</div>
+                <div class="text-sm text-gray-500 font-medium uppercase tracking-wider">Support</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-gray-900 mb-1">10k+</div>
+                <div class="text-sm text-gray-500 font-medium uppercase tracking-wider">Happy Clients</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-gray-900 mb-1">0%</div>
+                <div class="text-sm text-gray-500 font-medium uppercase tracking-wider">Hidden Fees</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-gray-50">
+        <div class="px-4 mx-auto max-w-screen-xl">
+            <div class="max-w-screen-md mb-12 lg:mb-20 text-center mx-auto">
+                <span class="text-blue-600 font-bold tracking-widest uppercase text-sm mb-2 block">Why Choose Us</span>
+                <h2 class="mb-6 text-4xl tracking-tight font-extrabold text-gray-900 md:text-5xl">Experience the <span
+                        class="text-blue-600">Difference</span></h2>
+                <p class="text-gray-500 sm:text-xl leading-relaxed">We don't just rent cars; we provide a seamless
+                    travel experience tailored to your lifestyle.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div
+                    class="group p-8 bg-white rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="car" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="mb-3 text-2xl font-bold text-gray-900">Premium Fleet</h3>
+                    <p class="text-gray-500 leading-relaxed">Curated selection of high-end vehicles. From sports cars to
+                        luxury SUVs, verified for quality and comfort.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div
+                    class="group p-8 bg-white rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="mb-3 text-2xl font-bold text-gray-900">Secure & Safe</h3>
+                    <p class="text-gray-500 leading-relaxed">Full comprehensive insurance coverage included. 24/7
+                        roadside assistance for complete peace of mind.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div
+                    class="group p-8 bg-white rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="mb-3 text-2xl font-bold text-gray-900">Instant Booking</h3>
+                    <p class="text-gray-500 leading-relaxed">Paperless verification and instant confirmation. Book your
+                        dream car in under 5 minutes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white relative overflow-hidden">
+        <!-- Decorative blobs -->
+        <div
+            class="absolute top-0 left-0 w-64 h-64 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob">
+        </div>
+        <div
+            class="absolute top-0 right-0 w-64 h-64 bg-cyan-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000">
+        </div>
+
+        <div class="max-w-screen-xl mx-auto px-4 py-16 relative z-10 text-center">
+            <a href="#" class="inline-flex justify-center items-center space-x-2 text-2xl font-bold text-white mb-6">
+                <i data-lucide="car-front" class="w-8 h-8 text-blue-500"></i>
+                <span>EasyRide</span>
+            </a>
+            <p class="text-gray-400 mb-8 max-w-lg mx-auto text-lg">Your journey begins here. Experience the ultimate
+                driving comfort with our premium service.</p>
+
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><span
+                        class="sr-only">Twitter</span><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><span
+                        class="sr-only">Instagram</span><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><span
+                        class="sr-only">Facebook</span><i data-lucide="facebook" class="w-6 h-6"></i></a>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8">
+                <span class="text-sm text-gray-500">© 2025 EasyRide. All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Navbar scroll effect
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-lg');
+                nav.classList.replace('bg-transparent', 'glass-nav'); // ensuring glass effect persists
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+
+</html>

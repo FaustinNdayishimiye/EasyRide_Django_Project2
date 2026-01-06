@@ -1,0 +1,27 @@
+{% extends 'base_auth.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10 p-6 bg-white rounded-lg shadow-lg">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Welcome, {{ user.full_name|default:user.email }}</h2>
+        <form action="{% url 'accounts:logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="text-red-600 hover:text-red-800 font-medium">Logout</button>
+        </form>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 border rounded-lg bg-blue-50">
+            <h3 class="text-xl font-semibold mb-2 text-blue-800">My Bookings</h3>
+            <p class="text-gray-600 mb-4">View and manage your current and past car rentals.</p>
+            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">View Bookings</button>
+        </div>
+
+        <div class="p-6 border rounded-lg bg-green-50">
+            <h3 class="text-xl font-semibold mb-2 text-green-800">Browse Cars</h3>
+            <p class="text-gray-600 mb-4">Explore our fleet and find the perfect car for your trip.</p>
+            <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">Rent a Car</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
